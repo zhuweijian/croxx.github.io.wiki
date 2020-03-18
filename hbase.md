@@ -7,8 +7,8 @@
 
 * **table**:
 * **row**:  row key唯一标识一行，按row key 字母顺序存储。region用row key 的（start，end）范围表示。
-* **column family**： 同一列簇具有一组相同的存储属性，如是否cache、压缩。所有行具有相同的cf；cf必须在表创建前定义好
-* **column qualifier（column）**：不用事先定义好列，不同的行的列可以不一样。可以在写入数据的时候定义column
+* **column family**： 同一列簇具有一组相同的存储属性，如是否cache、压缩。所有行具有相同的cf；cf必须在表创建前定义好；cf必须时可以打印的字符
+* **column qualifier（column）**：不用事先定义好列，不同的行的列可以不一样。可以在写入数据的时候定义column；任意byte
 * **cell**：(row,column,timestamp)坐标定位的单元格
 * **timestamp**：代表版本，默认保留3个版本。每个cf可以设置保留多少个版本
 

@@ -8,7 +8,7 @@
 * **table**:
 * **row**:  row key唯一标识一行，按row key 字母顺序存储。region用row key 的（start，end）范围表示。
 * **column family**： 同一列簇具有一组相同的存储属性，如是否cache、压缩。所有行具有相同的cf；cf必须在表创建前定义好；cf必须时可以打印的字符
-* **column qualifier（column）**：不用事先定义好列，不同的行的列可以不一样。可以在写入数据的时候定义column；任意byte
+* **column qualifier（column）**：不用事先定义好列，不同的行的列可以不一样。可以在写入数据的时候定义column；任意byte。column不存储在元数据里面，获取所有列的唯一办法是：遍历所有行的列。
 * **cell**：(row,column,timestamp)坐标定位的单元格
 * **timestamp**：代表版本，默认保留3个版本。每个cf可以设置保留多少个版本
 
@@ -19,6 +19,10 @@
 * 在row级别保证原子性。多行之间没有原子性，因此没有多行的事务
 * column family
 
+
+***
+操作：
+* **顺序**：All data model operations HBase return data in sorted order. First by row, then by ColumnFamily, followed by column qualifier, and finally timestamp (sorted in reverse, so newest records are returned first).
 
 
 ***
